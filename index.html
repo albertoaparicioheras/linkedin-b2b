@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smartbox B2B — LinkedIn Content Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8521A;
+    --orange-light: #F4794A;
+    --orange-pale: #FDF0EB;
+    --navy: #1A1F3C;
+    --navy-mid: #2D3460;
+    --green: #1D9E75;
+    --green-pale: #E1F5EE;
+    --blue: #185FA5;
+    --blue-pale: #E6F1FB;
+    --amber: #BA7517;
+    --amber-pale: #FAEEDA;
+    --pink: #993556;
+    --pink-pale: #FBEAF0;
+    --gray: #F5F4F1;
+    --gray-mid: #888780;
+    --text: #1A1F3C;
+    --text-muted: #6B6F82;
+    --border: rgba(26,31,60,0.1);
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(26,31,60,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 2rem;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 15px; letter-spacing: -0.02em;
+    color: var(--orange); white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-logo span { color: rgba(255,255,255,0.5); font-weight: 400; }
+  .nav-tabs { display: flex; gap: 4px; flex: 1; }
+  .nav-tab {
+    padding: 6px 14px; border-radius: 6px;
+    font-size: 13px; font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer; border: none; background: none;
+    transition: all 0.15s; white-space: nowrap;
+  }
+  .nav-tab:hover { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.06); }
+  .nav-tab.active { color: var(--white); background: rgba(255,255,255,0.1); }
+  .nav-tag {
+    font-size: 11px; padding: 3px 10px; border-radius: 20px;
+    background: rgba(232,82,26,0.2); color: var(--orange-light);
+    border: 1px solid rgba(232,82,26,0.3);
+    font-weight: 500; white-space: nowrap;
+  }
+
+  /* SECTIONS */
+  .section { display: none; animation: fadeIn 0.2s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 2rem 3rem;
+    max-width: 900px; margin: 0 auto;
+    text-align: center;
+  }
+  .hero-kicker {
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--orange-light); font-weight: 500; margin-bottom: 1.5rem;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .hero-kicker::before, .hero-kicker::after {
+    content: ''; display: block; width: 32px; height: 1px; background: rgba(244,121,74,0.4);
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--orange); }
+  .hero p {
+    font-size: 16px; line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px; margin: 0 auto 2.5rem;
+  }
+  .hero-stats {
+    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    padding: 2rem 0 0; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--orange);
+    display: block;
+  }
+  .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.45); }
+
+  /* CONTENT AREA */
+  .content-area {
+    max-width: 960px; margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+  }
+
+  /* WEEK NAV */
+  .week-nav {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 2rem;
+  }
+  .week-nav h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--white); flex: 1;
+  }
+  .btn-nav {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.7);
+    padding: 7px 16px; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-nav:hover:not(:disabled) { background: rgba(255,255,255,0.12); color: var(--white); }
+  .btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  /* POST CARDS */
+  .posts-grid { display: flex; flex-direction: column; gap: 10px; }
+  .post-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .post-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.18); }
+  .post-card.selected {
+    background: rgba(232,82,26,0.08);
+    border-color: rgba(232,82,26,0.5);
+  }
+  .post-card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; font-weight: 500;
+    padding: 3px 10px; border-radius: 20px;
+    white-space: nowrap;
+  }
+  .badge-day { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); }
+  .badge-icp { margin-left: auto; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.5); font-size: 11px; }
+  .badge-conversion { background: rgba(29,158,117,0.2); color: #5DCAA5; border: 1px solid rgba(29,158,117,0.3); }
+  .badge-educacion { background: rgba(24,95,165,0.2); color: #85B7EB; border: 1px solid rgba(24,95,165,0.3); }
+  .badge-social { background: rgba(186,117,23,0.2); color: #FAC775; border: 1px solid rgba(186,117,23,0.3); }
+  .badge-awareness { background: rgba(153,53,86,0.2); color: #ED93B1; border: 1px solid rgba(153,53,86,0.3); }
+  .post-hook {
+    font-size: 15px; font-weight: 500; color: var(--white);
+    line-height: 1.4; margin-bottom: 4px;
+  }
+  .post-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+  /* DETAIL PANEL */
+  .detail-panel {
+    margin-top: 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(232,82,26,0.25);
+    border-radius: 14px;
+    padding: 1.5rem;
+    display: none;
+  }
+  .detail-panel.open { display: block; animation: fadeIn 0.2s ease; }
+  .detail-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .section-label {
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .post-text-box {
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 1.25rem;
+    font-size: 14px; line-height: 1.8;
+    color: rgba(255,255,255,0.85);
+    white-space: pre-wrap;
+    margin-bottom: 12px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .hashtags-line { font-size: 13px; color: var(--orange-light); font-weight: 500; margin-bottom: 1rem; }
+  .meta-row { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 1rem; }
+  .meta-item { font-size: 12px; color: rgba(255,255,255,0.45); }
+  .meta-item strong { color: rgba(255,255,255,0.75); }
+  .copy-btn {
+    background: var(--orange);
+    color: var(--white);
+    border: none; border-radius: 8px;
+    padding: 9px 18px; font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500; cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .copy-btn:hover { background: var(--orange-light); transform: translateY(-1px); }
+  .copy-btn.copied { background: var(--green); }
+  .copy-btn svg { width: 14px; height: 14px; }
+
+  /* CALENDAR VIEW */
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+  @media (max-width: 640px) { .calendar-grid { grid-template-columns: 1fr; } }
+  .cal-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 12px; padding: 1rem;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .cal-card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.2); }
+  .cal-day { font-size: 11px; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
+  .cal-hook { font-size: 13px; font-weight: 500; color: var(--white); line-height: 1.4; }
+  .cal-stripe {
+    width: 24px; height: 3px; border-radius: 2px; margin-bottom: 10px;
+  }
+  .stripe-conversion { background: var(--green); }
+  .stripe-educacion { background: #378ADD; }
+  .stripe-social { background: var(--amber); }
+  .stripe-awareness { background: var(--pink); }
+
+  /* TONE GUIDE */
+  .tone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 2rem; }
+  @media (max-width: 640px) { .tone-grid { grid-template-columns: 1fr; } }
+  .tone-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 12px; padding: 1.25rem;
+  }
+  .tone-card h3 {
+    font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700;
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .tone-card ul { list-style: none; }
+  .tone-card ul li {
+    font-size: 13px; color: rgba(255,255,255,0.6);
+    padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .tone-card ul li:last-child { border-bottom: none; }
+  .tick { color: var(--green); font-size: 12px; flex-shrink: 0; }
+  .cross { color: #E24B4A; font-size: 12px; flex-shrink: 0; }
+  .icp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .icp-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 12px; padding: 1.1rem;
+  }
+  .icp-title { font-size: 14px; font-weight: 500; color: var(--white); margin-bottom: 4px; }
+  .icp-role { font-size: 12px; color: var(--orange-light); margin-bottom: 8px; }
+  .icp-pains { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+  .structure-box {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px; padding: 1.25rem;
+    font-family: 'DM Sans', monospace;
+    font-size: 13px; color: rgba(255,255,255,0.7);
+    line-height: 2;
+  }
+  .structure-box .part { color: var(--orange-light); font-weight: 500; }
+
+  /* SECTION HEADERS */
+  .section-header { margin-bottom: 2rem; }
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem; font-weight: 800;
+    letter-spacing: -0.02em; margin-bottom: 4px;
+  }
+  .section-header p { font-size: 14px; color: rgba(255,255,255,0.45); }
+
+  .divider {
+    height: 1px; background: rgba(255,255,255,0.07);
+    margin: 2rem 0;
+  }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .tag {
+    font-size: 12px; padding: 4px 10px; border-radius: 20px;
+    background: rgba(232,82,26,0.15); color: var(--orange-light);
+    border: 1px solid rgba(232,82,26,0.25);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    font-size: 12px; color: rgba(255,255,255,0.2);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  footer a { color: var(--orange-light); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Smartbox <span>B2B Content Hub</span></a>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('planner', this)">Planificador</button>
+    <button class="nav-tab" onclick="switchTab('calendar', this)">Calendario</button>
+    <button class="nav-tab" onclick="switchTab('tone', this)">Tono & ICPs</button>
+  </div>
+  <span class="nav-tag">Mayo 2026</span>
+</nav>
+
+<!-- PLANNER -->
+<div id="tab-planner" class="section active">
+  <div class="hero">
+    <div class="hero-kicker">LinkedIn B2B Content Hub</div>
+    <h1>Contenido que <em>convierte</em><br>para Smartbox Business</h1>
+    <p>12 posts listos para publicar. 4 semanas. Rotación de ICPs, mix de tipos y CTAs optimizados.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-num">12</span><span class="hero-stat-label">posts</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">4</span><span class="hero-stat-label">semanas</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">4</span><span class="hero-stat-label">ICPs</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">3×</span><span class="hero-stat-label">por semana</span></div>
+    </div>
+  </div>
+
+  <div class="content-area">
+    <div class="week-nav">
+      <button class="btn-nav" id="prev-btn" onclick="prevWeek()">← Anterior</button>
+      <h2 id="week-label"></h2>
+      <button class="btn-nav" id="next-btn" onclick="nextWeek()">Siguiente →</button>
+    </div>
+    <div class="posts-grid" id="posts-grid"></div>
+    <div class="detail-panel" id="detail-panel"></div>
+  </div>
+</div>
+
+<!-- CALENDAR -->
+<div id="tab-calendar" class="section">
+  <div class="content-area" style="padding-top:3rem">
+    <div class="section-header">
+      <h2>Calendario de contenido</h2>
+      <p>Vista global de los 12 posts — 4 semanas, 3 publicaciones por semana</p>
+    </div>
+    <div id="calendar-grid" class="calendar-grid"></div>
+    <div class="divider"></div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:2rem">
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.6)"><div style="width:12px;height:12px;border-radius:3px;background:var(--green)"></div>Conversión</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.6)"><div style="width:12px;height:12px;border-radius:3px;background:#378ADD"></div>Educación</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.6)"><div style="width:12px;height:12px;border-radius:3px;background:var(--amber)"></div>Prueba social</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.6)"><div style="width:12px;height:12px;border-radius:3px;background:var(--pink)"></div>Awareness</div>
+    </div>
+    <div class="detail-panel" id="cal-detail-panel"></div>
+  </div>
+</div>
+
+<!-- TONE & ICPs -->
+<div id="tab-tone" class="section">
+  <div class="content-area" style="padding-top:3rem">
+    <div class="section-header">
+      <h2>Tono de voz & ICPs</h2>
+      <p>Reglas de contenido para Smartbox Business Solutions Spain</p>
+    </div>
+
+    <div class="tone-grid">
+      <div class="tone-card">
+        <h3><span style="color:var(--green)">✓</span> Usar siempre</h3>
+        <ul>
+          <li><span class="tick">✓</span>Lenguaje directo y concreto</li>
+          <li><span class="tick">✓</span>Cifras reales: 120.000 experiencias</li>
+          <li><span class="tick">✓</span>Preguntas que señalen el dolor del ICP</li>
+          <li><span class="tick">✓</span>Verbos de acción: regala, motiva, fideliza</li>
+          <li><span class="tick">✓</span>Frases cortas, párrafos de 1-2 líneas</li>
+          <li><span class="tick">✓</span>Un solo CTA por post</li>
+          <li><span class="tick">✓</span>Máximo 1.300 caracteres</li>
+          <li><span class="tick">✓</span>2-3 hashtags al final</li>
+        </ul>
+      </div>
+      <div class="tone-card">
+        <h3><span style="color:#E24B4A">✗</span> Evitar siempre</h3>
+        <ul>
+          <li><span class="cross">✗</span>"Apasionado/a por"</li>
+          <li><span class="cross">✗</span>"Solución integral"</li>
+          <li><span class="cross">✗</span>"De la mano de"</li>
+          <li><span class="cross">✗</span>"Sinergias"</li>
+          <li><span class="cross">✗</span>"Innovador"</li>
+          <li><span class="cross">✗</span>"Ecosistema"</li>
+          <li><span class="cross">✗</span>"Potenciar" / "Valor añadido"</li>
+          <li><span class="cross">✗</span>Múltiples CTAs en un post</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-header" style="margin-bottom:1.5rem">
+      <h2 style="font-size:1.1rem">Estructura de post recomendada</h2>
+    </div>
+    <div class="structure-box" style="margin-bottom:2rem">
+      <div><span class="part">[HOOK]</span> — 1-2 líneas que generan curiosidad o señalan un dolor</div>
+      <div style="color:rgba(255,255,255,0.25)">&nbsp;</div>
+      <div><span class="part">[DESARROLLO]</span> — 3-4 puntos concisos, párrafos cortos</div>
+      <div style="color:rgba(255,255,255,0.25)">&nbsp;</div>
+      <div><span class="part">[PRUEBA SOCIAL o DATO]</span> — cuando aplique</div>
+      <div style="color:rgba(255,255,255,0.25)">&nbsp;</div>
+      <div><span class="part">[CTA ÚNICO]</span> — una sola acción clara</div>
+      <div style="color:rgba(255,255,255,0.25)">&nbsp;</div>
+      <div style="color:var(--orange-light)">#Hashtag1 #Hashtag2 #Hashtag3</div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-header" style="margin-bottom:1.5rem">
+      <h2 style="font-size:1.1rem">Perfiles de cliente ideal (ICPs)</h2>
+    </div>
+    <div class="icp-grid">
+      <div class="icp-card">
+        <div class="icp-title">Director/a de RRHH</div>
+        <div class="icp-role">50-500 empleados · cualquier sector</div>
+        <div class="icp-pains">Alta rotación · employer branding débil · reconocimiento sin impacto · bonus que se olvidan · gestión complicada</div>
+      </div>
+      <div class="icp-card">
+        <div class="icp-title">Director/a de Marketing</div>
+        <div class="icp-role">Empresa con base de clientes activa</div>
+        <div class="icp-pains">Descuentos que erosionan margen · regalos genéricos sin impacto · presión por ROI · necesidad de diferenciarse</div>
+      </div>
+      <div class="icp-card">
+        <div class="icp-title">Director/a Comercial</div>
+        <div class="icp-role">Red de ventas propia o canal de distribución</div>
+        <div class="icp-pains">Incentivos predecibles · premios que no motivan · baja motivación en temporadas bajas · impacto fiscal del bonus</div>
+      </div>
+      <div class="icp-card">
+        <div class="icp-title">Responsable de Compras</div>
+        <div class="icp-role">Empresa mediana-grande · presupuesto centralizado</div>
+        <div class="icp-pains">Múltiples proveedores · justificar el gasto · estandarizar regalos · cumplimiento de políticas</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-header" style="margin-bottom:1rem">
+      <h2 style="font-size:1.1rem">CTAs por objetivo</h2>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.08)">
+        <th style="text-align:left;padding:10px 0;color:rgba(255,255,255,0.4);font-weight:400;font-size:11px;letter-spacing:0.05em;text-transform:uppercase">Objetivo</th>
+        <th style="text-align:left;padding:10px 0;color:rgba(255,255,255,0.4);font-weight:400;font-size:11px;letter-spacing:0.05em;text-transform:uppercase">CTA recomendado</th>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.05)">
+        <td style="padding:10px 0;color:rgba(255,255,255,0.75)">Lead directo</td>
+        <td style="padding:10px 0;color:rgba(255,255,255,0.5)">"Escríbenos por DM o visita smartbox.com/empresas"</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.05)">
+        <td style="padding:10px 0;color:rgba(255,255,255,0.75)">Consulta</td>
+        <td style="padding:10px 0;color:rgba(255,255,255,0.5)">"¿Tu empresa tiene un reto parecido? Cuéntanoslo en comentarios o por DM"</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.05)">
+        <td style="padding:10px 0;color:rgba(255,255,255,0.75)">Awareness</td>
+        <td style="padding:10px 0;color:rgba(255,255,255,0.5)">"¿Qué tipo de experiencia elegiría tu equipo? Cuéntanos 👇"</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<footer>
+  <p>Smartbox Business Solutions Spain · LinkedIn Content Hub · <a href="https://www.smartbox.com/es/smartbox-promociones-para-empresas/" target="_blank">smartbox.com/empresas</a></p>
+</footer>
+
+<script>
+const POSTS = [
+  { week:0, day:"Lun 26 mayo", type:"educacion", icp:"RRHH", hook:"El bonus de Navidad se gasta en enero. La experiencia se recuerda en julio.", desc:"Por qué el dinero no fideliza y las experiencias sí.", hashtags:"#SmartboxBusiness #RegalosEmpresa #RRHH #RetenciónTalento", cta:"Awareness / Engagement", post:`El bonus de Navidad se gasta en enero.\nLa experiencia se recuerda en julio.\n\nHay estudios que lo demuestran: los regalos en metálico se asimilan como salario en menos de 72 horas.\nLas experiencias, en cambio, crean recuerdos que se asocian a quien las regaló.\n\nEso tiene un nombre en psicología: el efecto de la memoria episódica.\nY tiene un impacto directo en retención de talento.\n\nSi tu empresa busca reducir rotación y mejorar el vínculo emocional con el equipo, hay una forma más efectiva que el cheque.\n\n¿Tu empresa regala dinero o experiencias? Cuéntanos en comentarios 👇` },
+  { week:0, day:"Mié 28 mayo", type:"conversion", icp:"Comercial", hook:"Los incentivos de ventas llevan 10 años siendo los mismos. Y los equipos lo notan.", desc:"Por qué el metálico no motiva y cómo cambiar el juego.", hashtags:"#SmartboxBusiness #IncentivosB2B #EquiposDeVentas #MotivaciónComercial", cta:"Lead directo (DM + web)", post:`Los incentivos de ventas llevan 10 años siendo los mismos.\nY los equipos lo notan.\n\nEl bonus en nómina ya no sorprende a nadie.\nSe percibe como parte del sueldo, no como un premio.\n\nUna experiencia funciona diferente:\n— Es aspiracional. Algo que el comercial no se compraría solo.\n— Se recuerda y se cuenta ("me gané un fin de semana en un Parador").\n— No tiene impacto fiscal como el bonus.\n— Cada uno elige la suya entre más de 120.000 opciones.\n\nResultado: el equipo lo desea de verdad. Lo trabaja.\n\nSi tienes una red comercial y quieres mover el marcador este trimestre, escríbenos por DM o visita smartbox.com/empresas` },
+  { week:0, day:"Vie 30 mayo", type:"social", icp:"Marketing", hook:"¿Qué diferencia un regalo que fideliza de uno que se olvida?", desc:"Fidelización de clientes con experiencias frente a descuentos.", hashtags:"#SmartboxBusiness #FidelizacionClientes #MarketingB2B #RegalosEmpresa", cta:"Consulta (comentarios + DM)", post:`¿Qué diferencia un regalo que fideliza de uno que se olvida?\n\nEl descuento se usa y se olvida.\nEl regalo genérico acaba en un cajón.\n\nUna experiencia Smartbox se vive.\nY cuando se vive, se recuerda. Y se asocia a la marca que la regaló.\n\nEso es lo que busca cualquier Director de Marketing que quiere que su acción de fidelización deje huella:\n— Alto valor percibido, sin depender de la cantidad gastada\n— Formato digital para envío masivo e inmediato\n— Más de 120.000 experiencias para adaptar al perfil del cliente\n— Referencias exclusivas que no están en el mercado retail\n\nSi tienes una campaña de fidelización activa o la estás planificando, podemos ayudarte a diseñarla.\n\n¿Tu empresa tiene un reto parecido? Cuéntanoslo en comentarios o por DM` },
+  { week:1, day:"Lun 2 junio", type:"educacion", icp:"Compras", hook:"Cuántos proveedores de regalos gestiona tu empresa en un año.", desc:"El argumento de centralizar la política de regalos corporativos.", hashtags:"#SmartboxBusiness #RegalosEmpresa #Procurement #GestionEmpresas", cta:"Lead directo", post:`Cuántos proveedores de regalos gestiona tu empresa en un año.\n\nUno para RRHH.\nOtro para Marketing.\nOtro para Ventas.\nY nadie sabe cuánto se gasta en total.\n\nEs uno de los problemas más comunes en empresas medianas y grandes:\nla política de regalos corporativos está dispersa, difícil de justificar y más difícil de controlar.\n\nLa alternativa:\n— Un solo proveedor para todos los departamentos\n— Facturación centralizada\n— Referencias exclusivas no disponibles en retail (precio no comparable)\n— Asesor B2B dedicado para cada pedido\n\nSi gestionas el presupuesto de regalos de tu empresa y buscas orden, escríbenos por DM o visita smartbox.com/empresas` },
+  { week:1, day:"Mié 4 junio", type:"awareness", icp:"Todos", hook:"Líderes en cajas de experiencias desde 2003. Más de 20.000 partners. 10 países.", desc:"Post de marca: quiénes somos y qué nos diferencia como canal B2B.", hashtags:"#SmartboxBusiness #RegalosEmpresa #IncentivosB2B", cta:"Awareness / Engagement", post:`Líderes en cajas de experiencias desde 2003.\nMás de 20.000 partners. 10 países. 90% de satisfacción post-experiencia.\n\nPero lo que de verdad nos diferencia en B2B no es el tamaño.\n\nEs que tu empresa tiene un asesor dedicado que conoce tu caso.\nEs que el receptor puede elegir entre más de 120.000 experiencias cerca de casa.\nEs que el cambio es gratuito, ilimitado, y sin fricción.\nEs que los productos de la Colección Exclusiva Business no están en ningún punto de venta.\n\nDesde 2003 ayudamos a empresas a convertir sus momentos de reconocimiento en recuerdos duraderos.\n\n¿Qué tipo de experiencia elegiría tu equipo? Cuéntanos 👇` },
+  { week:1, day:"Vie 6 junio", type:"conversion", icp:"RRHH", hook:"Tres preguntas que deberías hacerte antes de cerrar el plan de reconocimiento de este año.", desc:"Post educativo con CTA directo para directores de RRHH.", hashtags:"#SmartboxBusiness #RRHH #RetenciónTalento #EmployerBranding", cta:"Lead directo", post:`Tres preguntas que deberías hacerte antes de cerrar el plan de reconocimiento de este año.\n\n¿El reconocimiento actual genera un recuerdo real en el empleado?\n¿Saben qué empresa está detrás del regalo dos semanas después?\n¿El proceso de gestión te lleva más de una tarde?\n\nSi la respuesta a alguna de las tres es no, hay algo que mejorar.\n\nLos equipos que más retienen talento no son los que más pagan.\nSon los que crean momentos que el empleado recuerda y cuenta.\n\nEso es lo que hacemos en Smartbox Business Solutions:\nregalar experiencias que conectan emocionalmente, con la gestión más sencilla posible.\n\nSi tienes un reto parecido, escríbenos por DM o visita smartbox.com/empresas` },
+  { week:2, day:"Lun 9 junio", type:"educacion", icp:"Marketing", hook:"Los descuentos erosionan margen. No construyen marca.", desc:"Por qué regalar experiencias es más efectivo que ofrecer descuentos.", hashtags:"#SmartboxBusiness #FidelizacionClientes #MarketingB2B #NPS", cta:"Consulta", post:`Los descuentos erosionan margen.\nNo construyen marca.\n\nSi tu programa de fidelización se basa en ofrecer un % de descuento, el cliente te valora por el precio. No por la relación.\n\nEl problema es que siempre habrá alguien más barato.\n\nLas marcas que fidelizan de verdad crean vínculos emocionales.\nY una experiencia vivida junto a tu marca vale más que cualquier descuento.\n\nCon Smartbox puedes regalar experiencias de Gastronomía, Bienestar, Estancias o Aventura.\nEl cliente elige la suya. La vive. Y lo asocia a ti.\n\nAlto impacto en NPS. Bajo coste relativo. Sin comparativa posible en retail.\n\n¿Tu empresa está explorando alternativas a los descuentos? Cuéntanoslo en comentarios o por DM` },
+  { week:2, day:"Mié 11 junio", type:"social", icp:"Comercial", hook:"El problema no es que tu equipo no quiera vender más. Es que el incentivo no lo hace querer.", desc:"Hook de tensión: por qué los incentivos actuales de ventas fallan.", hashtags:"#SmartboxBusiness #IncentivosB2B #EquiposDeVentas #MotivaciónComercial", cta:"Lead directo", post:`El problema no es que tu equipo no quiera vender más.\nEs que el incentivo no lo hace querer.\n\nUn premio predecible no motiva.\nSi el equipo ya sabe que al final del trimestre habrá una transferencia, eso no genera ambición.\n\nLo que mueve a un comercial es algo que no se compraría solo:\nUna escapada rural. Una noche en un parador. Una cena en un restaurante con estrella.\n\nEso se desea. Se trabaja. Se recuerda.\nY se cuenta: "me lo gané yo". No "me lo dieron".\n\nMás de 120.000 experiencias disponibles.\nEntrega inmediata en digital al alcanzar el objetivo.\nSin impacto fiscal como el bonus en nómina.\n\nSi quieres rediseñar tu programa de incentivos, escríbenos por DM o visita smartbox.com/empresas` },
+  { week:2, day:"Vie 13 junio", type:"awareness", icp:"Todos", hook:"Regala lo que no se puede comprar en ninguna tienda.", desc:"La Colección Exclusiva Business y el diferencial de precio no comparable.", hashtags:"#SmartboxBusiness #RegalosEmpresa #ColeccionExclusiva #IncentivosB2B", cta:"Lead directo", post:`Regala lo que no se puede comprar en ninguna tienda.\n\nLa Colección Exclusiva Business de Smartbox solo está disponible para empresas.\n\nNo aparece en nuestra web de consumo.\nNo se vende en El Corte Inglés ni en ningún punto de venta.\n\nEso significa que el precio no es comparable.\nY el valor percibido por el receptor es máximo.\n\nMás de 15 opciones: colecciones multi-temáticas, multi-estancia y top ventas.\nFísico o digital, según lo que necesites.\nCon el logo de tu empresa o con la frase que elijas.\n\nUn regalo que dice algo de tu marca. Y que el receptor recuerda.\n\nSi quieres conocer la Colección Exclusiva Business, escríbenos por DM o visita smartbox.com/empresas` },
+  { week:3, day:"Lun 16 junio", type:"educacion", icp:"RRHH", hook:"Cuánto cuesta reemplazar a un empleado que se va.", desc:"Dato duro sobre coste de rotación y cómo el reconocimiento ayuda.", hashtags:"#SmartboxBusiness #RRHH #RetenciónTalento #EmployerBranding", cta:"Lead directo", post:`Cuánto cuesta reemplazar a un empleado que se va.\n\nSegún distintos estudios de RRHH, el coste de reposición puede alcanzar entre el 50% y el 200% del salario anual, según el puesto.\n\nEso incluye: selección, formación, tiempo hasta plena productividad y coste de oportunidad.\n\nLa rotación no se soluciona solo con salario.\nSe soluciona con vínculo emocional.\n\nUn reconocimiento con alto valor percibido, que el empleado recuerda y asocia a su empresa, contribuye a ese vínculo.\n\nNo es sentimentalismo. Es rentabilidad.\n\nSi tu empresa tiene retos de retención este año, escríbenos por DM o visita smartbox.com/empresas` },
+  { week:3, day:"Mié 18 junio", type:"conversion", icp:"Marketing", hook:"¿Tu próxima campaña de verano ya tiene el regalo definitivo?", desc:"Post estacional: oportunidad de campaña en verano con experiencias.", hashtags:"#SmartboxBusiness #RegalosEmpresa #FidelizacionClientes #MarketingB2B", cta:"Lead directo", post:`¿Tu próxima campaña de verano ya tiene el regalo definitivo?\n\nJunio y julio son los meses en los que más empresas cierran campañas de fidelización y reconocimiento.\n\nUn regalo de experiencias encaja mejor que nunca en verano:\n— El receptor quiere vivir algo, no recibir un objeto\n— La categoría Estancias y Aventura tiene su pico de deseo máximo\n— El formato digital llega en segundos, sin logística de por medio\n\nSi tienes una campaña activa o la estás planificando para este trimestre, podemos ayudarte a diseñarla.\n\nUn asesor B2B de Smartbox se encarga de todo.\n\nEscríbenos por DM o visita smartbox.com/empresas` },
+  { week:3, day:"Vie 20 junio", type:"awareness", icp:"Todos", hook:"En Smartbox creemos que los momentos vividos inspiran, motivan y fortalecen vínculos.", desc:"Post emocional de marca. Misión y propósito de Smartbox B2B.", hashtags:"#SmartboxBusiness #RegalosEmpresa #IncentivosB2B #Motivacion", cta:"Engagement", post:`En Smartbox creemos que los momentos vividos inspiran, motivan y fortalecen vínculos.\n\nEn un mundo lleno de distracciones y aislamiento digital, regalar una experiencia es una forma de decir: lo que más importa es el tiempo real.\n\nPara las empresas, eso tiene un significado concreto:\nUn empleado que vive algo gracias a su empresa lo recuerda más que cualquier transferencia.\nUn cliente que recibe una experiencia de tu mano te asocia con ese momento.\n\nLlevamos desde 2003 transformando reconocimientos puntuales en recuerdos duraderos.\nMás de 20.000 partners. 10 países. 120.000 experiencias.\n\n¿Qué tipo de experiencia elegiría tu equipo? Cuéntanos 👇` }
+];
+
+const WEEK_LABELS = [
+  "Semana 1 — 26 mayo – 1 junio 2026",
+  "Semana 2 — 2 – 8 junio 2026",
+  "Semana 3 — 9 – 15 junio 2026",
+  "Semana 4 — 16 – 22 junio 2026"
+];
+
+const TYPE_LABELS = { conversion:"Conversión", educacion:"Educación", social:"Prueba social", awareness:"Awareness" };
+const TYPE_CLASSES = { conversion:"badge-conversion", educacion:"badge-educacion", social:"badge-social", awareness:"badge-awareness" };
+const STRIPE_CLASSES = { conversion:"stripe-conversion", educacion:"stripe-educacion", social:"stripe-social", awareness:"stripe-awareness" };
+
+let currentWeek = 0;
+let selectedPost = null;
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function prevWeek() {
+  if (currentWeek > 0) { currentWeek--; renderWeek(); }
+}
+function nextWeek() {
+  if (currentWeek < 3) { currentWeek++; renderWeek(); }
+}
+
+function renderWeek() {
+  document.getElementById('week-label').textContent = WEEK_LABELS[currentWeek];
+  document.getElementById('prev-btn').disabled = currentWeek === 0;
+  document.getElementById('next-btn').disabled = currentWeek === 3;
+
+  const posts = POSTS.filter(p => p.week === currentWeek);
+  const grid = document.getElementById('posts-grid');
+  grid.innerHTML = '';
+  posts.forEach((post, i) => {
+    const globalIdx = POSTS.indexOf(post);
+    const card = document.createElement('div');
+    card.className = 'post-card';
+    card.id = 'pcard-' + globalIdx;
+    card.innerHTML = `
+      <div class="post-card-top">
+        <span class="badge badge-day">${post.day}</span>
+        <span class="badge ${TYPE_CLASSES[post.type]}">${TYPE_LABELS[post.type]}</span>
+        <span class="badge badge-icp">ICP: ${post.icp}</span>
+      </div>
+      <div class="post-hook">${post.hook}</div>
+      <div class="post-desc">${post.desc}</div>
+    `;
+    card.addEventListener('click', () => openDetail(globalIdx, 'detail-panel', 'pcard-'));
+    grid.appendChild(card);
+  });
+  document.getElementById('detail-panel').classList.remove('open');
+  document.getElementById('detail-panel').innerHTML = '';
+  selectedPost = null;
+}
+
+function openDetail(idx, panelId, cardPrefix) {
+  const post = POSTS[idx];
+  document.querySelectorAll('[id^="' + cardPrefix + '"]').forEach(c => c.classList.remove('selected'));
+  const card = document.getElementById(cardPrefix + idx);
+  if (card) card.classList.add('selected');
+
+  const panel = document.getElementById(panelId);
+  panel.innerHTML = `
+    <div class="detail-header">
+      <span class="badge badge-day">${post.day}</span>
+      <span class="badge ${TYPE_CLASSES[post.type]}">${TYPE_LABELS[post.type]}</span>
+      <span class="badge badge-icp" style="margin-left:auto">ICP: ${post.icp}</span>
+    </div>
+    <div class="section-label">Texto del post</div>
+    <div class="post-text-box" id="post-text-${idx}">${post.post}</div>
+    <div class="hashtags-line">${post.hashtags}</div>
+    <div class="meta-row">
+      <div class="meta-item"><strong>CTA:</strong> ${post.cta}</div>
+    </div>
+    <button class="copy-btn" id="copy-btn-${idx}" onclick="copyPost(${idx})">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copiar post
+    </button>
+  `;
+  panel.classList.add('open');
+  setTimeout(() => panel.scrollIntoView({ behavior:'smooth', block:'nearest' }), 50);
+}
+
+function copyPost(idx) {
+  const post = POSTS[idx];
+  const text = post.post + '\n\n' + post.hashtags;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copy-btn-' + idx);
+    btn.classList.add('copied');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 13 4 10"/></svg> ¡Copiado!';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copiar post';
+    }, 2000);
+  });
+}
+
+function renderCalendar() {
+  const grid = document.getElementById('calendar-grid');
+  grid.innerHTML = '';
+  POSTS.forEach((post, idx) => {
+    const card = document.createElement('div');
+    card.className = 'cal-card';
+    card.id = 'ccal-' + idx;
+    card.innerHTML = `
+      <div class="cal-stripe ${STRIPE_CLASSES[post.type]}"></div>
+      <div class="cal-day">${post.day} · ${TYPE_LABELS[post.type]}</div>
+      <div class="cal-hook">${post.hook}</div>
+      <div style="margin-top:8px"><span class="badge badge-icp" style="font-size:11px;padding:2px 8px">${post.icp}</span></div>
+    `;
+    card.addEventListener('click', () => openDetail(idx, 'cal-detail-panel', 'ccal-'));
+    grid.appendChild(card);
+  });
+}
+
+renderWeek();
+renderCalendar();
+</script>
+</body>
+</html>
